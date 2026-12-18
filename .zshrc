@@ -162,6 +162,7 @@ DEFAULT_USER=$USER
 POWERLEVEL9K_SHORTEN_DIR_LENGTH=1
 POWERLEVEL9K_SHORTEN_DELIMITER=""
 POWERLEVEL9K_SHORTEN_STRATEGY="truncate_from_right"
+POWERLEVEL9K_INSTANT_PROMPT=quiet
 
 zstyle :omz:plugins:ssh-agent lazy-load yes
 zstyle :omz:plugins:ssh-agent lifetime 1h

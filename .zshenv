@@ -17,5 +17,5 @@ export PATH="/opt/homebrew/opt/curl/bin:$PATH"
 
 [[ -f ~/.zshenv.local ]] && source ~/.zshenv.local
 
-[[ -f export DOCKER_HOST=unix://$XDG_RUNTIME_DIR/podman/podman.sock ]] && export DOCKER_HOST=unix://$XDG_RUNTIME_DIR/podman/podman.sock
+[[ -f $XDG_RUNTIME_DIR/podman/podman.sock ]] && export DOCKER_HOST=unix://$XDG_RUNTIME_DIR/podman/podman.sock
 
