@@ -17,6 +17,7 @@ curl_install() {
     echo "SKIP: $name"
   else
     sh -c "$(curl -fsSL $url)" "" --unattended
+    git checkout ~/.zshrc
     echo "✅ $name"
   fi
 }

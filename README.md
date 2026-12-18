@@ -5,7 +5,7 @@ My personal dotfiles following the pattern of [dotfiles](https://github.com/make
 ## Quick Start
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/colinbendell/dotfiles/main/setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/colinbendell/dotfiles/main/setup.sh | zsh
 ```
 
 This will:
