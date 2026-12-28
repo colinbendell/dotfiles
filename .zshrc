@@ -164,8 +164,17 @@ POWERLEVEL9K_SHORTEN_DELIMITER=""
 POWERLEVEL9K_SHORTEN_STRATEGY="truncate_from_right"
 POWERLEVEL9K_INSTANT_PROMPT=quiet
 
-zstyle :omz:plugins:ssh-agent lazy-load yes
-zstyle :omz:plugins:ssh-agent lifetime 1h
+# Over SSH, use the forwarded agent through a fixed path so tmux panes survive reconnects.
+# Not set locally: honor-existing would pick the macOS launchd agent, which ignores lifetime.
+if [[ -n "$SSH_CONNECTION" ]]; then
+  if [[ -S "$SSH_AUTH_SOCK" && "$SSH_AUTH_SOCK" != "$HOME/.ssh/agent.sock" ]]; then
+    ln -sf "$SSH_AUTH_SOCK" "$HOME/.ssh/agent.sock"
+  fi
+  export SSH_AUTH_SOCK="$HOME/.ssh/agent.sock"
+  zstyle :omz:plugins:ssh-agent honor-existing yes
+fi
+zstyle :omz:plugins:ssh-agent lazy yes
+zstyle :omz:plugins:ssh-agent lifetime 24h
 zstyle :omz:plugins:ssh-agent quiet yes
 [[ "$OSTYPE" == "darwin"* ]] && zstyle ':omz:plugins:ssh-agent' ssh-add-args -q --apple-load-keychain
 source $ZSH/oh-my-zsh.sh
