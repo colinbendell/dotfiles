@@ -7,6 +7,7 @@ cd $HOME
 DOTFILES_REPO="https://github.com/colinbendell/dotfiles.git"
 DOTFILES_DIR="$HOME/.dotfiles"
 ZSH_CUSTOM=${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}
+alias dotfiles='/usr/bin/git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME'
 
 curl_install() {
   local name="$1"
@@ -17,7 +18,6 @@ curl_install() {
     echo "SKIP: $name"
   else
     sh -c "$(curl -fsSL $url)" "" --unattended
-    git checkout ~/.zshrc
     echo "✅ $name"
   fi
 }
@@ -58,9 +58,9 @@ if [ ! -f "$HOME/.gitconfig.local" ]; then
   # Use an existing public key if there is one, otherwise create an ed25519 key
   SSH_KEY_PATH=$(ls "$HOME"/.ssh/*.pub 2>/dev/null | head -1)
   if [ -z "$SSH_KEY_PATH" ]; then
-    echo "Creating ~/.ssh/id_ed25519"
-    ssh-keygen -t ed25519 -C "$GIT_EMAIL" -f "$HOME/.ssh/id_ed25519" -N ""
-    SSH_KEY_PATH="$HOME/.ssh/id_ed25519.pub"
+    echo "Creating ~/.ssh/id_mldsa44_ed25519"
+    ssh-keygen -t mldsa44-ed25519 -C "$GIT_EMAIL" -f "$HOME/.ssh/id_mldsa44_ed25519" -N ""
+    SSH_KEY_PATH="$HOME/.ssh/id_mldsa44_ed25519.pub"
   fi
 
   echo "✅ Creating .gitconfig.local"
@@ -75,7 +75,9 @@ else
 fi
 
 # Install oh-my-zsh
+[[ -f ~/.zshrc.pre-oh-my-zsh ]] && rm -rf ~/.zshrc.pre-oh-my-zsh
 curl_install "Oh My Zsh" $HOME/.oh-my-zsh "https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh"
+[[ -f ~/.zshrc.pre-oh-my-zsh ]] && mv -f ~/.zshrc.pre-oh-my-zsh ~/.zshrc
 
 # Install zsh plugins and themes
 git_clone "zsh-autosuggestions" "https://github.com/zsh-users/zsh-autosuggestions" "$ZSH_CUSTOM/plugins/zsh-autosuggestions"
