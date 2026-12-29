@@ -153,6 +153,7 @@ zstyle ':completion:*' completer _expand _complete _correct _approximate
 ## zsh-history-substring-search configuration
 HISTORY_SUBSTRING_SEARCH_FUZZY=1
 ZSH_AUTOSUGGEST_MANUAL_REBIND=1
+ZSH_DISABLE_COMPFIX=true
 
 # Hide the user from the prompt
 DEFAULT_USER=$USER
@@ -212,6 +213,7 @@ alias gitprune="git fetch --all --prune && git branch -vv | awk '/: gone]/{print
 
 alias cls=clear #because dos
 alias watch=viddy
+[[ "$USER" == "root" ]] && alias brew="brew as-brew-user"
 
 # Remote hosts may lack ghostty/tmux terminfo; send a universally-supported TERM.
 # Keeps the local terminal's own TERM (e.g. xterm-ghostty) untouched.
